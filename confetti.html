@@ -256,6 +256,41 @@ header{padding:8px 16px}.top p{display:none!important}.cats{margin-top:0}
 }
 @media (prefers-reduced-transparency:reduce){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Liquid Glass buttons (iOS 27 style) ===== */
+:root{--lg-fill:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.26));--lg-spec:radial-gradient(130% 90% at 50% -35%,rgba(255,255,255,.85),rgba(255,255,255,0) 58%);
+ --lg-edge:rgba(255,255,255,.7);--lg-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.5),inset 0 -12px 20px -14px rgba(122,30,90,.22),0 0 0 .5px rgba(70,15,50,.10),0 10px 24px -12px rgba(90,20,62,.34);
+ --lg-blur:blur(16px) saturate(190%) brightness(1.04)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--lg-fill:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));--lg-spec:radial-gradient(130% 90% at 50% -35%,rgba(255,255,255,.28),rgba(255,255,255,0) 58%);
+ --lg-edge:rgba(255,255,255,.18);--lg-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 1px rgba(255,255,255,.10),inset 0 -12px 20px -14px rgba(0,0,0,.45),0 0 0 .5px rgba(0,0,0,.5),0 10px 24px -12px rgba(0,0,0,.6)}}
+:root[data-theme=dark]{--lg-fill:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));--lg-spec:radial-gradient(130% 90% at 50% -35%,rgba(255,255,255,.28),rgba(255,255,255,0) 58%);
+ --lg-edge:rgba(255,255,255,.18);--lg-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 1px rgba(255,255,255,.10),inset 0 -12px 20px -14px rgba(0,0,0,.45),0 0 0 .5px rgba(0,0,0,.5),0 10px 24px -12px rgba(0,0,0,.6)}
+
+.chip,.slot .x,#status,#rules span,.rw{background:var(--lg-spec),var(--lg-fill);border:1px solid var(--lg-edge);box-shadow:var(--lg-shadow);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+.chip:hover,.slot .x:hover,.rw:hover{background:var(--lg-spec),linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.38))}
+
+/* glass on the plum header */
+.cat,#lang{position:relative;background:radial-gradient(130% 90% at 50% -35%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.38);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.2),inset 0 -10px 16px -10px rgba(40,0,25,.35),0 6px 16px -8px rgba(40,0,25,.5);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
+.cat:hover,#lang:hover{background:radial-gradient(130% 90% at 50% -35%,rgba(255,255,255,.65),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.1))}
+.cat.on{background:radial-gradient(130% 90% at 50% -30%,#fff,rgba(255,255,255,.9) 55%),linear-gradient(180deg,#fff,rgba(255,240,248,.88));color:#7A1E5A;border-color:#fff;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px -1px rgba(122,30,90,.18),0 0 0 .5px rgba(255,255,255,.6),0 8px 20px -8px rgba(30,0,20,.55)}
+#q{background:radial-gradient(130% 120% at 50% -60%,#fff,rgba(255,255,255,0) 60%),rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.85);
+ box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px rgba(255,255,255,.6),inset 0 2px 6px -2px rgba(122,30,90,.12),0 8px 20px -10px rgba(30,0,20,.5)}
+
+/* tinted glass for selected items */
+.chip.on{background:radial-gradient(130% 80% at 50% -30%,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),var(--g-tint);border-color:rgba(255,255,255,.45);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.25),inset 0 -14px 22px -14px rgba(30,0,20,.5),0 12px 26px -12px rgba(122,30,90,.6)}
+.chip.g.on{background:radial-gradient(130% 80% at 50% -30%,rgba(255,255,255,.7),rgba(255,255,255,0) 55%),linear-gradient(160deg,#F9CB5E,#F2A91B);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 -14px 22px -14px rgba(120,60,0,.45),0 12px 26px -12px rgba(200,120,0,.55)}
+#status.done{background:radial-gradient(130% 90% at 50% -35%,rgba(255,255,255,.75),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(91,214,162,.32),rgba(30,127,92,.16));color:var(--ok)}
+
+/* liquid press: swell a little, glow where the finger lands */
+.chip,.cat,#lang,.slot .x,.rw,#mini{position:relative;transition:transform .32s cubic-bezier(.3,1.5,.5,1),background .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.chip::after,.cat::after,#lang::after,.slot .x::after,.rw::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+ background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.42),rgba(255,255,255,.1) 30%,rgba(255,255,255,0) 55%)}
+.chip:active,.cat:active,#lang:active,.slot .x:active,.rw:active,#mini:active{transform:scale(1.045)}
+.chip:active::after,.cat:active::after,#lang:active::after,.slot .x:active::after,.rw:active::after{opacity:1;transition:opacity .05s}
 </style>
 </head>
 <body>
@@ -503,6 +538,7 @@ function pinCheck(){ raf=0; const hd=document.querySelector("header"), hb=hd.get
 addEventListener("scroll",()=>{ if(!raf) raf=requestAnimationFrame(pinCheck); },{passive:true});
 addEventListener("resize",()=>{ if(!raf) raf=requestAnimationFrame(pinCheck); });
 $("q").addEventListener("input",pinCheck);
+addEventListener("pointerdown",e=>{const b=e.target.closest(".chip,.cat,#lang,.slot .x,.rw");if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty("--mx",(e.clientX-r.left)+"px");b.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
 all();
 
 }
